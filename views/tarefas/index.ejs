@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Tarefas</title>
+</head>
+<body>
+    <h1>Lista de Tarefas</h1>
+    <a href="/tarefas/new">Nova Tarefa</a>
+    <ul>
+        <% tarefas.forEach(tarefa => { %>
+            <li>
+                <strong><%= tarefa.titulo %></strong>: <%= tarefa.descricao %>
+                <a href="/tarefas/<%= tarefa.id %>/edit">Editar</a>
+                <form action="/tarefas/<%= tarefa.id %>/logico?_method=DELETE" method="POST" style="display:inline;">
+                    <button type="submit">Excluir Lógicamente</button>
+                </form>
+                <form action="/tarefas/<%= tarefa.id %>/fisico?_method=DELETE" method="POST" style="display:inline;">
+                    <button type="submit">Excluir Fisicamente</button>
+                </form>
+            </li>
+        <% }); %>
+    </ul>
+</body>
+</html>

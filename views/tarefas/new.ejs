@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Nova Tarefa</title>
+</head>
+<body>
+    <h1>Nova Tarefa</h1>
+    <% if (typeof errors !== 'undefined') { %>
+        <ul>
+            <% errors.forEach(error => { %>
+                <li><%= error.msg %></li>
+            <% }); %>
+        </ul>
+    <% } %>
+    <form action="/tarefas" method="POST">
+        <label for="titulo">Título:</label>
+        <input type="text" id="titulo" name="titulo" required>
+        <br>
+        <label for="descricao">Descrição:</label>
+        <textarea id="descricao" name="descricao"></textarea>
+        <br>
+        <button type="submit">Criar</button>
+    </form>
+    <a href="/tarefas">Voltar</a>
+</body>
+</html>
